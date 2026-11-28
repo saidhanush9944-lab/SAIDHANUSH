@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sai Dhanush — Video Editor & Visual Storyteller. Every Frame Has a Feeling.">
+<title>SAI DHANUSH — Visual Storyteller</title>
+<style>
+:root{--bg:#050505;--panel:#111;--text:#f4f1eb;--muted:#96928b;--line:#292929;--accent:#d9d2c5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}button{font:inherit}.cursor{position:fixed;width:18px;height:18px;border:1px solid #eee;border-radius:50%;pointer-events:none;z-index:20;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .2s,height .2s;display:none}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid #171717;position:absolute;top:0;width:100%;z-index:5}
+.logo{font-size:15px;letter-spacing:.22em;font-weight:800}.logo span{font-weight:300;color:#aaa}
+nav{display:flex;gap:28px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c4c0b8}nav a:hover{color:white}
+.menu{display:none;background:none;border:0;color:white;font-size:24px}
+.hero{min-height:100vh;padding:170px 8vw 70px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#191919 0%,#080808 35%,#050505 70%)}\n.hero-bg{position:absolute;inset:-5%;z-index:-2;background:linear-gradient(120deg,#080808 15%,#242424 48%,#090909 78%);background-size:200% 200%;animation:cinemaDrift 18s ease-in-out infinite alternate;opacity:.72}\n.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,#050505aa 42%,#05050533 100%),linear-gradient(0deg,#050505 0%,transparent 35%,#05050566 100%)}\n@keyframes cinemaDrift{0%{transform:scale(1) translate3d(-1%,0,0);background-position:0% 50%}100%{transform:scale(1.12) translate3d(1%,0,0);background-position:100% 50%}}\n.reveal{opacity:0;transform:translateY(28px);animation:revealUp .9s cubic-bezier(.2,.7,.2,1) forwards}\n.reveal.delay-1{animation-delay:.18s}.reveal.delay-2{animation-delay:.36s}.reveal.delay-3{animation-delay:.54s}\n@keyframes revealUp{to{opacity:1;transform:translateY(0)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,#ffffff08 50%,transparent 50.1%);z-index:-1}
+.eyebrow{font-size:11px;letter-spacing:.28em;color:#aaa;text-transform:uppercase;margin-bottom:30px}
+h1{font-size:clamp(64px,13vw,190px);line-height:.78;letter-spacing:-.09em;margin:0;font-weight:900}
+h1 .outline{color:transparent;-webkit-text-stroke:1px #aaa}
+.tagline{font-family:Georgia,serif;font-style:italic;font-size:clamp(20px,3vw,38px);color:#d6d0c5;margin:38px 0 18px}
+.intro{max-width:470px;color:#a6a29b;line-height:1.8;font-size:14px}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:70px;color:#8c8881;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.scroll{display:flex;gap:14px;align-items:center}.scroll:before{content:"";height:1px;width:45px;background:#777}
+section{padding:115px 8vw;border-top:1px solid #1b1b1b}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px}
+.kicker{font-size:10px;letter-spacing:.25em;color:#888;text-transform:uppercase}
+h2{font-size:clamp(38px,7vw,88px);letter-spacing:-.07em;line-height:.9;margin:16px 0 0}
+.lead{color:#9b978f;max-width:360px;font-size:13px;line-height:1.8}
+.reel{height:min(65vw,620px);min-height:280px;background:linear-gradient(135deg,#202020,#090909 65%);border:1px solid #292929;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer}
+.reel:before{content:"SHOWREEL / 2026";position:absolute;left:24px;top:24px;font-size:10px;letter-spacing:.2em;color:#aaa}
+.play{width:76px;height:76px;border:1px solid #aaa;border-radius:50%;display:grid;place-items:center;font-size:20px;transition:.3s}.reel:hover .play{transform:scale(1.12);background:#fff;color:#000}
+.reel-note{position:absolute;bottom:24px;right:24px;color:#aaa;font-size:10px;letter-spacing:.18em}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}.filter{background:transparent;border:1px solid #333;color:#aaa;padding:10px 16px;border-radius:30px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.filter.active,.filter:hover{background:#eee;color:#111;border-color:#eee}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{min-height:320px;background:linear-gradient(145deg,#242424,#0d0d0d);border:1px solid #252525;position:relative;display:flex;align-items:end;padding:25px;overflow:hidden;cursor:pointer;transition:transform .55s cubic-bezier(.2,.7,.2,1),border-color .4s}\n.card:after{content:"PREVIEW / PROJECT";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#b6a99522,#0009);color:#eee;font-size:10px;letter-spacing:.25em;opacity:0;transform:scale(1.04);transition:opacity .45s,transform .65s;pointer-events:none}\n.card:hover:after{opacity:1;transform:scale(1)}
+.card:nth-child(2n){background:linear-gradient(145deg,#171717,#303030)}.card:hover{transform:translateY(-5px)}
+.card:before{content:attr(data-index);position:absolute;right:20px;top:10px;font-size:100px;font-weight:900;letter-spacing:-.1em;color:#ffffff0b}
+.card small{display:block;color:#999;font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:9px}.card h3{font-size:25px;margin:0;letter-spacing:-.04em}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.portrait{aspect-ratio:4/5;background:linear-gradient(145deg,#242424,#090909);border:1px solid #292929;display:grid;place-items:center;color:#777;text-align:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.about-copy p{color:#a6a29b;line-height:1.9;font-size:14px}.about-copy .big{font-family:Georgia,serif;font-size:clamp(25px,3vw,40px);line-height:1.3;color:#eee}
+.services{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid #333}.service{padding:25px 0;border-bottom:1px solid #333;font-size:clamp(18px,2.4vw,28px);letter-spacing:-.04em}.service span{float:right;color:#777;font-size:12px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.price{border:1px solid #303030;padding:28px;min-height:230px;background:#0b0b0b}.price h3{font-size:20px;margin:0 0 30px}.price p{font-size:12px;color:#999;line-height:1.8}.price strong{font-size:26px;display:block;margin-top:25px}.price em{font-size:10px;color:#888;font-style:normal}
+.quote{font-family:Georgia,serif;font-size:clamp(28px,5vw,60px);line-height:1.2;max-width:900px;color:#e9e4dc}
+.contact{background:#0b0b0b}.contact-row{display:flex;justify-content:space-between;gap:30px;align-items:end}.contact h2{max-width:700px}.contact-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:35px}.pill{padding:14px 20px;border:1px solid #444;border-radius:40px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.pill:hover{background:#eee;color:#000}
+footer{padding:28px 8vw;display:flex;justify-content:space-between;color:#777;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.modal{position:fixed;inset:0;background:#000e;z-index:30;display:none;align-items:center;justify-content:center;padding:25px}.modal.open{display:flex}.modal-box{width:min(900px,100%);aspect-ratio:16/9;background:#151515;border:1px solid #444;display:grid;place-items:center;position:relative;color:#aaa;text-align:center;font-size:12px;letter-spacing:.1em}.close{position:absolute;right:18px;top:14px;background:none;border:0;color:white;font-size:28px;cursor:pointer}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}\n@media(max-width:700px){.hero-bg{animation-duration:28s}header{height:70px;padding:0 6vw}nav{display:none;position:absolute;top:70px;left:0;right:0;background:#080808;padding:25px;flex-direction:column}nav.open{display:flex}.menu{display:block}.hero{padding:150px 6vw 50px}.hero-bottom{margin-top:45px}section{padding:80px 6vw}.section-head{display:block}.lead{margin-top:20px}.grid,.about,.price-grid{grid-template-columns:1fr}.card{min-height:260px}.portrait{max-height:440px}.services{grid-template-columns:1fr}.contact-row{display:block}footer{padding:25px 6vw;gap:15px;flex-direction:column}.cursor{display:none}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<header>
+  <a class="logo" href="#home">SD<span> / VISUALS</span></a>
+  <nav id="nav"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+  <button class="menu" id="menu" aria-label="Open menu">☰</button>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">Independent Video Editor & Visual Storyteller</div>
+  <h1>SAI<br><span class="outline">DHANUSH</span></h1>
+  <div class="tagline">Every Frame Has a Feeling.</div>
+  <p class="intro">I’m Sai Dhanush — a video editor shaping ideas into visual experiences. From brand films to cinematic stories, I create visuals that stay with you.</p>
+  <div class="hero-bottom"><span>Available for freelance projects</span><span class="scroll">Scroll to explore</span></div>
+</section>
+<section id="showreel">
+  <div class="section-head"><div><div class="kicker">01 / The visual language</div><h2>SHOWREEL<span style="color:#777">.</span></h2></div><p class="lead">A glimpse into the frames, rhythm and stories I love creating.</p></div>
+  <div class="reel" data-video="showreel"><div class="play">▶</div><div class="reel-note">CLICK TO PLAY / VIDEO COMING SOON</div></div>
+</section>
+<section id="work">
+  <div class="section-head"><div><div class="kicker">02 / Selected projects</div><h2>THE WORK<span style="color:#777">.</span></h2></div><p class="lead">A selection of visual stories across brands, films and digital content.</p></div>
+  <div class="filters"><button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="brand">Brand commercials</button><button class="filter" data-filter="cinematic">Cinematic films</button><button class="filter" data-filter="social">Social media</button><button class="filter" data-filter="short">Short films</button></div>
+  <div class="grid">
+    <article class="card" data-category="brand" data-index="01"><div><small>Brand commercials / Project 01</small><h3>Brand Film</h3></div></article>
+    <article class="card" data-category="cinematic" data-index="02"><div><small>Cinematic films / Project 02</small><h3>Visual Narrative</h3></div></article>
+    <article class="card" data-category="social" data-index="03"><div><small>Social media / Project 03</small><h3>Digital Stories</h3></div></article>
+    <article class="card" data-category="short" data-index="04"><div><small>Short films / Project 04</small><h3>Stories on Screen</h3></div></article>
+  </div>
+</section>
+<section id="about">
+  <div class="about">
+    <div class="portrait">Your portrait goes here<br><br>Image placeholder</div>
+    <div class="about-copy"><div class="kicker">03 / Behind the frames</div><h2>THE PERSON<br>BEHIND THE<br>PICTURE.</h2><p class="big">“I believe every frame has a feeling, and every story deserves to be seen.”</p><p>I’m Sai Dhanush, a video editor and visual storyteller. I work across brand commercials, cinematic edits, social media content and short films — bringing ideas to life through thoughtful editing and visual rhythm.</p></div>
+  </div>
+</section>
+<section id="services">
+  <div class="section-head"><div><div class="kicker">04 / What I create</div><h2>MY SERVICES<span style="color:#777">.</span></h2></div><p class="lead">Creative post-production for people and brands with a story to tell.</p></div>
+  <div class="services"><div class="service">Video Editing <span>01</span></div><div class="service">Cinematic Editing <span>02</span></div><div class="service">Brand Commercials <span>03</span></div><div class="service">Social Media Reels <span>04</span></div><div class="service">Short Film Editing <span>05</span></div></div>
+</section>
+<section id="pricing">
+  <div class="section-head"><div><div class="kicker">05 / Work together</div><h2>THE PACKAGES<span style="color:#777">.</span></h2></div><p class="lead">Clear starting points for different creative needs. Final quotes can be tailored to each project.</p></div>
+  <div class="price-grid"><div class="price"><h3>01 / Essential</h3><p>For focused social content and straightforward edits.</p><strong>Custom quote</strong><em>Based on project scope</em></div><div class="price"><h3>02 / Signature</h3><p>For polished brand content and cinematic storytelling.</p><strong>Custom quote</strong><em>Based on project scope</em></div><div class="price"><h3>03 / Film</h3><p>For larger stories, campaigns and short-film projects.</p><strong>Custom quote</strong><em>Based on project scope</em></div></div>
+</section>
+<section>
+  <div class="kicker">06 / The philosophy</div>
+  <p class="quote">“Good editing is invisible. Great editing makes you feel something.”</p>
+</section>
+<section class="contact" id="contact">
+  <div class="contact-row"><div><div class="kicker">07 / Let's create something</div><h2>HAVE A STORY?<br>LET'S FRAME IT.</h2></div><div class="kicker">Open for freelance projects ↗</div></div>
+  <div class="contact-links">
+    <a class="pill" href="https://wa.me/919944595966" target="_blank" rel="noopener">WhatsApp ↗</a>
+    <a class="pill" href="https://www.instagram.com/dhanuxx_sd/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a class="pill" href="mailto:dhanuxxsdoffcl@gmail.com">Email ↗</a>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 SAI DHANUSH</span><span>Every Frame Has a Feeling.</span><span>Made with intention.</span></footer>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="close">×</button><div>SHOWREEL VIDEO PLACEHOLDER<br><br>Add your showreel video URL during the next stage.</div></div></div>
+<script>
+const cursor=document.getElementById('cursor');
+window.addEventListener('mousemove',e=>{cursor.style.display='block';cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button,.card,.reel').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.style.width='42px';cursor.style.height='42px'});el.addEventListener('mouseleave',()=>{cursor.style.width='18px';cursor.style.height='18px'})});
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.card').forEach(card=>card.style.display=(f==='all'||card.dataset.category===f)?'flex':'none')}));
+const modal=document.getElementById('modal');document.querySelector('.reel').addEventListener('click',()=>modal.classList.add('open'));document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body>
+</html>
